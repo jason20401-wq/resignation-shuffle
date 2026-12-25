@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>辭職塞塞樂｜打卡上班 v19</title>
+<title>辭職塞塞樂｜打卡上班 v20</title>
 <link rel="preload" as="image" href="home.webp?v=b94611c4" fetchpriority="high">
 <link rel="icon" href="data:,">
 <style>
@@ -27,10 +27,7 @@ output{font:bold 17px monospace;min-width:4ch;text-align:right}
 #mark{font-family:Arial,sans-serif}.action:active,#hold.down{transform:translateY(4px);box-shadow:0 1px #a23f20;background:#c94a24}
 kbd{border:1px solid #ffffffab;border-bottom-width:3px;border-radius:8px;font:700 13px sans-serif;letter-spacing:.05em;padding:5px 8px}
 p{margin:9px 0 0;color:#446260;font-size:14px;line-height:1.5}
-body[data-alert=true] h2{color:#bd351d}
-body[data-alert=true] #hold{background:#ad3224}
 body[data-alert=true] main:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 5px #db472c,inset 0 0 48px #df432933;pointer-events:none}
-body[data-state=won] h2{color:#107164}
 #veil{position:absolute;inset:0;background:#143d3e8c;display:grid;place-content:center;cursor:auto}
 #veil div{background:#fffaf0;padding:28px;border-radius:24px;text-align:center}
 #veil button{margin:20px auto 0;color:white;background:#225b53;min-width:170px}
@@ -153,7 +150,7 @@ body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 #meters{flex:1;min-width:0}
 #meters .barline{margin-bottom:14px;font-weight:900;font-size:16px;gap:10px}
 #meters b{width:4ch;text-align:right;font:900 17px monospace}
-#mailFill,#willFill{height:100%;border-radius:10px;background:repeating-linear-gradient(120deg,#268372 0 12px,#349383 12px 24px)}
+#mailFill,#willFill,#sealFill{height:100%;border-radius:10px;background:repeating-linear-gradient(120deg,#268372 0 12px,#349383 12px 24px)}
 #willFill{background:#e79930}
 #meters .danger{background:#c53d24}
 #pace{color:#45635c;font-size:14px;font-weight:bold}
@@ -182,12 +179,8 @@ body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 #checks span{display:grid;place-items:center;background:#e8e9de;color:#536663;width:34px;height:34px;border-radius:50%;font-weight:900}
 #checks .ok{background:#19695b;color:white}
 #checks .fail{background:#b22e17;color:white}
-#checks .now{background:#ffcf63;color:#5e310b;box-shadow:0 0 0 3px #ffedbe}
 .handover #timer:before{content:'';display:inline-block;width:.74em;height:.74em;background:#849a91;border-radius:50%;margin-right:.7em}
 .handover #timer{border:2px solid #ffefcc8c;letter-spacing:.04em}
-.handover .lit #timer{background:#392b1a;color:#ffdd8d;border-color:#ffbe44;font-size:clamp(16px,1.6vw,24px)}
-.handover .lit #timer:before{background:#ffcf48;box-shadow:0 0 10px 3px #ffbf39}
-.handover .lit.urgent #timer{background:#802f14;color:#fff5d0}
 .handover #shiftHUD:is([data-phase=recorded],[data-phase=free],[data-phase=placed]) #timer:before{background:#7de3ba}
 .handover #shiftHUD[data-phase=recorded] #signal{background:#18675d;color:#fffbe9}
 .handover #shiftHUD[data-phase=caught] #signal{background:#a73521;color:white}
@@ -214,7 +207,6 @@ body[data-state=manager-result] #timer:before{display:none}
  .launch{margin-top:5px}
  .launch button{padding:6px;font-size:13px}
  .instructions b{font-size:11px;padding:4px 5px}
- .handover .lit #timer{font-size:13px}
  #checks span{width:24px;height:24px}
 }
 @media(max-width:900px){
@@ -288,6 +280,41 @@ body[data-state=caught] #ending{font-size:clamp(20px,3vw,39px);text-wrap:balance
  body.manager[data-state=manager-result] #timer{max-width:calc(100% - 280px);font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){#outcome{animation:none}}
+/* Third level: HR watches from an office chair. */
+.handover #record{display:flex;flex-direction:column;gap:12px;min-width:0}
+#checks small{display:inline;color:#45635c;font-size:14px;font-weight:bold}
+#record .barline{font-weight:900;font-size:16px;gap:10px;margin:0}
+#sealFill{transition:width .12s linear}
+#sealValue{width:4ch;text-align:right;font:900 17px monospace}
+.bubble{position:absolute;transform:translate(-50%,-100%);width:max-content;max-width:46%;background:#fffef5;color:#3b2a24;border-radius:12px;padding:6px 13px;font-size:clamp(14px,1.5vw,21px);line-height:1.3;box-shadow:0 3px 0 #6138263b;animation:pop .16s ease-out}
+.bubble:after{content:'';position:absolute;left:calc(50% - 8px);top:98%;border:8px solid transparent;border-top-color:inherit;border-top-color:#fffef5}
+[data-phase=watched] #remark,[data-phase=caught] #remark{background:#a73521;color:#fff}
+[data-phase=watched] #remark:after,[data-phase=caught] #remark:after{border-top-color:#a73521}
+[data-phase=recorded] #remark{background:#18675d;color:#fffbe9}
+[data-phase=recorded] #remark:after{border-top-color:#18675d}
+.handover #shiftHUD:is([data-phase=scared],[data-phase=rise]) #signal{background:#ffdf91;color:#553611}
+.handover #shiftHUD[data-phase=watched] #signal{background:#a73521;color:white}
+#card{position:absolute;left:50%;top:50%;z-index:3;width:max-content;max-width:94%;padding:1.05em 1.5em;border-radius:22px;background:#fff8e6;border:4px solid #243f50;box-shadow:0 0 0 100vmax #14262b99,0 8px 0 #243f50;color:#243f50;font-size:clamp(17px,2.7vw,34px);line-height:1.4;text-align:left;transform:translate(-50%,-50%) rotate(-1.2deg);animation:deal .42s cubic-bezier(.2,1.5,.45,1) both;pointer-events:auto;cursor:pointer}
+#card[hidden]{display:none}
+#card p{font-size:inherit;color:inherit;font-weight:bold;display:flex;align-items:center;gap:.6em;margin:0;white-space:nowrap}
+#card p+p{margin-top:.55em;padding-top:.55em;border-top:2px dashed #c9c5ae}
+#card b{color:#17695b}
+#card .seen b{color:#b5381b}
+#card svg{flex:none;width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@keyframes deal{from{opacity:0;transform:translate(-50%,-50%) rotate(7deg) scale(.5)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-80%) scale(.7)}}
+@media(max-width:710px) and (orientation:portrait){
+ .handover #record{gap:8px}
+ #record .barline{font-size:14px}
+ .handover #controls{flex:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .handover #record{gap:5px}
+ #record .barline,#checks small{font-size:12px}#checks b{font-size:14px}
+ .bubble{padding:3px 9px;font-size:13px}
+ #card{padding:.7em 1.1em;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){#card,.bubble{animation:none}}
 
 /* Keep the employee card and progress panel in one grid cell so the
    play area stays under the pointer when the player starts holding. */
@@ -317,8 +344,7 @@ body:not([data-state=ready]) #employeeCard,body[data-state=ready] #employeePlay{
 #freezeDemo{background:#fff8e6;border-radius:7px;color:#243f42;padding:6px 12px;font-size:13px}
 #freezeDemo:hover{background:white}
 body[data-state=manager-brief].handover #signal{max-width:96%;padding:.45em 1em;font-size:clamp(15px,1.6vw,23px)}
-#demoTools:not([hidden])~#shiftHUD[data-phase=hidden] #signal{background:#156355;color:#fffbe6}
-#demoTools:not([hidden])~#shiftHUD[data-phase=reach] #signal{background:#ffdf91;color:#553611}
+#demoTools:not([hidden])~#shiftHUD[data-phase=cough] #signal{background:#156355;color:#fffbe6}
 #demoTools:not([hidden])~#shiftHUD:is([data-phase=meet],[data-phase=absent]) #signal{background:#a73521;color:#fffaf0}
 #demoTools:not([hidden])~#shiftHUD #timer{font-size:clamp(15px,1.45vw,22px)}
 @media(max-width:900px){
@@ -556,7 +582,8 @@ body[data-sound=off] .speaker{color:#a43d19}
 </div>
 <button id="tryShift" hidden>直接玩新手主管篇 ›</button>
 <div id="demoTools" hidden><span>慢動作示範</span><button id="freezeDemo" aria-label="暫停示範">暫停</button></div>
-<div id="shiftHUD" hidden><div id="timer"></div><div id="speech"></div><div id="signal" role="status"></div><button id="replayEnd" hidden>↻ 重播結局</button></div>
+<div id="shiftHUD" hidden><div id="timer"></div><div id="speech"></div><div id="coughing" class="bubble"></div><div id="remark" class="bubble"></div><div id="signal" role="status"></div>
+<div id="card" hidden><p class="seen"><svg viewBox="0 0 24 24"><path d="M1 12Q12 -3 23 12Q12 27 1 12ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0"/></svg><span>人資在看，<b>就回頭裝認真。</b></span></p><p><svg viewBox="0 0 24 24"><path d="M1 9Q12 20 23 9M5 13l-2 3M12 15v4M19 13l2 3"/></svg><span>人資沒看，<b>就讓他塞。</b></span></p></div><button id="replayEnd" hidden>↻ 重播結局</button></div>
 <div id="veil" hidden><div><h2>暫停一下</h2><p>繼續後，記得重新按住伸手。</p><button id="resume">繼續上班</button><button id="resetShift" hidden>返回巡視說明</button></div></div></main>
 <footer><section>
 <div id="employeeCard" class="lesson">
@@ -565,9 +592,7 @@ body[data-sound=off] .speaker{color:#a43d19}
  <p>按住畫面或空白鍵，進度滿了就成功。主管只抬手是假動作！</p>
 </div>
 <div id="employeePlay">
-<h2 id="cue" aria-live="polite"></h2>
 <div class="barline">塞信進度<div class="meter"><div id="fill"></div></div><output>0%</output></div>
-<p id="help"></p>
 </div>
 </section>
 <button class="action" id="hold"><kbd>空白鍵</kbd><span>按住塞信</span></button>
@@ -575,14 +600,15 @@ body[data-sound=off] .speaker{color:#a43d19}
 <div id="manager" hidden>
  <div id="seniorBrief" class="desk lesson" hidden>
   <div class="brief-left"><h2><span>第 3 關</span>這次，讓他偷偷塞成功！</h2>
-   <div class="tips"><b>信露著，先等</b><b>信藏好，立刻回頭</b></div>
-   <p>黃燈亮後 2 秒內回頭。同一人連續成功 3 次就能交棒。</p>
+   <div class="tips"><b>人資低頭，讓他塞</b><b>人資抬頭，馬上按</b></div>
+   <p>咳一聲他就縮手。撐過 3 次抽查，信就塞好了。人資喝咖啡、推眼鏡是假動作！</p>
   </div>
   <div class="brief-right">
-   <div id="examples" role="group" aria-label="選擇巡視示範，重按可重播">
-    <button data-example="good">正確回頭</button>
-    <button data-example="early">太早回頭</button>
-    <button data-example="late">漏巡</button>
+   <div id="examples" role="group" aria-label="選擇示範，重按可重播">
+    <button data-example="good">剛好</button>
+    <button data-example="early">太早</button>
+    <button data-example="late">太晚</button>
+    <button data-example="none">沒按</button>
    </div>
    <p id="exampleNote"></p>
    <div class="launch"><button id="watchSenior">看前導片</button><button id="beginSenior" class="hot">開始交接 <kbd>空白鍵</kbd></button></div>
@@ -599,8 +625,8 @@ body[data-sound=off] .speaker{color:#a43d19}
    <button id="startShift" class="hot">開始巡視 <kbd>空白鍵</kbd></button></div>
  </div>
  <div id="playShift" class="desk" hidden>
-  <div id="record" hidden><div id="checks"><b id="candidate"></b><span></span><span></span><span></span></div>
-   <p id="recordTip">只在信藏好時回頭。看到伸手，就得換下一位。</p>
+  <div id="record" hidden><div id="checks"><b id="candidate"></b><small>人資抽查</small><span></span><span></span><span></span></div>
+   <div class="barline">塞信進度<div class="meter"><div id="sealFill"></div></div><b id="sealValue"></b></div>
   </div>
   <div id="meters">
    <div class="barline">塞信進度<div class="meter"><div id="mailFill"></div></div><b id="mailValue"></b></div>
@@ -617,8 +643,8 @@ body[data-sound=off] .speaker{color:#a43d19}
   <div id="again"><button id="retry" class="hot">再玩一次</button><button id="choose">巡視說明</button></div>
  </div>
 </div>
-<script>window.sounds={"loops":{"home":53.333333333333336,"employee":33.10344671201814,"shift":26.666666666666668,"handover":40},"files":{"alarm":"audio/alarm.mp3?v=61fdb72f","buzz":"audio/buzz.mp3?v=f83722a4","caught":"audio/caught.mp3?v=0ef3f83a","employee":"audio/employee.mp3?v=345e4d54","fail":"audio/fail.mp3?v=e2c2faf0","foley":"audio/foley.mp3?v=4aa2032f","handover":"audio/handover.mp3?v=d33bc1a3","home":"audio/home.mp3?v=ba12a5c9","intro":"audio/intro.mp3?v=5786ff08","perfect":"audio/perfect.mp3?v=a02e0cd1","senior":"audio/senior.mp3?v=923cfc78","shift":"audio/shift.mp3?v=14454c23","success":"audio/success.mp3?v=62f516a7","trainee":"audio/trainee.mp3?v=f3350ffb","won":"audio/won.mp3?v=9d8e6c8f"}}</script>
+<script>window.sounds={"tracks":{"home":{"length":53.333333333333336,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38,42,46,50],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,623901,683146,742391,792494]},"employee":{"length":33.10344671201814,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,492977]},"shift":{"length":26.666666666666668,"loop":true,"cuts":[0,2,6,10,14,18,22],"ends":[31451,90696,149941,209186,268431,327676,396430]},"handover":{"length":40,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,596107]},"intro":{"length":18,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,268431]},"won":{"length":14.2,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,212112]},"trainee":{"length":13.39997732426304,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,200775]},"senior":{"length":16.6,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,249049]},"caught":{"length":9.4,"loop":false,"cuts":[0,2,6],"ends":[31451,90696,141530]},"fail":{"length":4.999977324263039,"loop":false,"cuts":[0,2],"ends":[31451,76799]},"success":{"length":5.4,"loop":false,"cuts":[0,2],"ends":[31451,82285]},"perfect":{"length":11.8,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,178466]},"alarm":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"buzz":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"foley":{"length":15,"loop":false,"cuts":[0,2,6,10],"ends":[17972,51826,85680,127684]},"cough":{"length":0.62,"loop":false,"cuts":[0],"ends":[6896]}},"files":{"alarm":"audio/alarm.mp3?v=ff21b48c","buzz":"audio/buzz.mp3?v=d3d0d95f","caught":"audio/caught.mp3?v=b0da7a54","cough":"audio/cough.mp3?v=c3186feb","employee":"audio/employee.mp3?v=c60d237f","fail":"audio/fail.mp3?v=d9340e10","foley":"audio/foley.mp3?v=49d71d7b","handover":"audio/handover.mp3?v=f7a6e1ee","home":"audio/home.mp3?v=01ee3d43","intro":"audio/intro.mp3?v=12f192d7","perfect":"audio/perfect.mp3?v=bf173341","senior":"audio/senior.mp3?v=6bb1b3af","shift":"audio/shift.mp3?v=8fb78601","success":"audio/success.mp3?v=c24d940d","trainee":"audio/trainee.mp3?v=dcb793b8","won":"audio/won.mp3?v=564e7394"}}</script>
 <script>(()=>{var r=o=>document.querySelector(o);function k(o){let d=r("#lobby"),n=r("#career"),e=r("#whisper"),f={gossip:["\u6211\u8CED\u4ED6\u4ECA\u5929\u8D70\u5F97\u6389\u3002","\u5653\uFF01\u4E3B\u7BA1\u5728\u770B\u9019\u908A\u3002","\u4ED6\u6210\u529F\u7684\u8A71\uFF0C\u4E0B\u4E00\u500B\u63DB\u6211\u3002"],wallClock:["\u9019\u4E00\u5206\u9418\uFF0C\u5DF2\u7D93\u904E\u4E86\u4E09\u5E74\u3002","\u96E2\u4E0B\u73ED\u9084\u6709 60 \u79D2\u2026\u2026\u53C8\u662F 60 \u79D2\u3002"],copier:["\u52A0\u73ED\u55AE\u5DF2\u5217\u5370 99 \u4EFD\u3002","\u5361\u7D19\u8ACB\u627E\u7E3D\u52D9\u3002\u7E3D\u52D9\u5DF2\u96E2\u8077\u3002"],letter:["\u96E2\u8077\u539F\u56E0\u5BEB\u300C\u60F3\u6E96\u6642\u4E0B\u73ED\u300D\u53EF\u4EE5\u55CE\uFF1F","\u62DC\u8A17\uFF0C\u9019\u6B21\u4E00\u5B9A\u8981\u585E\u9032\u53BB\u2026\u2026"],boss:["\u600E\u9EBC\u53C8\u6709\u4EBA\u60F3\u8DDF\u6211\u804A\u4E94\u5206\u9418\uFF1F","\u5947\u602A\uFF0C\u6211\u7684\u53E3\u888B\u600E\u9EBC\u6108\u4F86\u6108\u91CD\uFF1F"]},a,s;function l(){clearTimeout(a),clearTimeout(s),e.hidden=!0}function u(t){l();let c=f[t.id];e.textContent=c[0],c.push(c.shift()),e.hidden=!1;let i=r("#officeArt").getBoundingClientRect(),h=t.getBoundingClientRect(),y=h.x+h.width/2-i.x,b=Math.max(8,Math.min(y-e.offsetWidth/2,i.width-e.offsetWidth-8)),w=t.id!=="wallClock";e.style.left=b+"px",e.style.top=(w?h.y-i.y-e.offsetHeight-6:h.bottom-i.y+6)+"px",e.style.setProperty("--tip",y-b+"px"),e.classList.toggle("below",!w),a=setTimeout(l,3e3)}for(let t of d.querySelectorAll(".secret"))t.onclick=()=>u(t);function m(t,c){l(),n.open&&n.close(),d.hidden=!0,document.body.classList.remove("atHome"),o(t,c)}return r("#clockIn").onclick=()=>m("intro",!0),r("#historyBtn").onclick=()=>{l(),n.showModal()},r("#closeCareer").onclick=()=>n.close(),n.onclick=t=>{let c=t.target.closest("button");if(c?.dataset.lesson&&m(c.dataset.lesson,!1),c?.dataset.film&&m(c.dataset.film,!0),t.target===n){let i=n.getBoundingClientRect();(t.clientX<i.left||t.clientX>i.right||t.clientY<i.top||t.clientY>i.bottom)&&n.close()}},window.addEventListener("resize",l),{get open(){return!d.hidden},show(){document.body.classList.add("atHome"),document.body.dataset.state="home",document.body.dataset.alert=!1,d.hidden=!1,matchMedia("(prefers-reduced-motion: reduce)").matches||(s=setTimeout(()=>u(r("#gossip")),6500))},key(t){if(!n.open){if(t.code==="Escape"){l();return}!t.target.closest("button")&&["Space","Enter"].includes(t.code)&&(t.preventDefault(),r("#clockIn").click())}}}}var p=document.querySelector("#loading"),x,g,v=k((...o)=>{g=o,x?.(...o)}),C=["#senior","#story","#shift","#handover"].includes(location.hash);C||v.show();window.front={home:v,open(o){x=o,document.body.classList.remove("waiting"),p.remove(),g&&o(...g)},async load(o,d,n){C||await new Promise(a=>{let s=new Image;s.onload=s.onerror=a,s.src=n});let e=o;try{let a=await fetch(o);if(!a.ok)throw Error(a.status);let s=[],l=a.body.getReader();for(let u=0;;){let{done:m,value:t}=await l.read();if(m)break;s.push(t),u+=t.length,p.textContent="\u6E96\u5099\u4E0A\u73ED\u4E2D\u2026 "+Math.min(99,Math.floor(u/d*100))+"%"}e=URL.createObjectURL(new Blob(s,{type:"text/javascript"}))}catch{}let f=document.createElement("script");f.onerror=()=>{p.textContent="\u7DB2\u8DEF\u65B7\u4E86\uFF0C\u9EDE\u9019\u88E1\u518D\u8A66\u4E00\u6B21",p.onclick=()=>location.reload()},f.src=e,document.body.append(f)}};})();
 </script>
-<script>front.load("game.js?v=89513fec",816164,"home.webp?v=b94611c4")</script>
+<script>front.load("game.js?v=b9a46ccc",824565,"home.webp?v=b94611c4")</script>
 </html>
