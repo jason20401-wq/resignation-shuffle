@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>辭職塞塞樂｜打卡上班 v23</title>
+<title>辭職塞塞樂｜打卡上班 v25</title>
 <link rel="preload" as="image" href="home.webp?v=b94611c4" fetchpriority="high">
 <link rel="icon" href="data:,">
 <style>
@@ -136,15 +136,16 @@ body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 .desk button:not(:disabled):hover,#tryShift:hover,#story:hover{filter:brightness(.95)}
 .desk button:active:not(:disabled){transform:translateY(2px)}
 .desk .hot{background:#df5024;border-color:#ce451c;color:#fff;box-shadow:0 4px #a5361f;font-size:18px;padding:10px 17px}
-#people,#again{display:flex;gap:9px}
-.brief-left{flex:1.4}.brief-right{flex:1;border-left:1px solid #d8d9cb;padding-left:4%}
-.brief-right b{font-size:19px}
-#people div{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:8px 3px;background:#ffe6ca;color:#853816;border-radius:10px;font-weight:900}
-#people div:nth-child(2){background:#dcece4;color:#205b54}
-#people div:nth-child(3){background:#f9ddd6;color:#903723}
-#people span,#meet span{font-size:13px;font-weight:bold}
-#trait{margin-top:12px}
-#startShift{width:100%;margin-top:10px}
+#again{display:flex;gap:9px}
+/* Before the shift: the title and the button side by side, in the middle. The controls of the shift lie
+   unseen in the same cell, so the picture keeps its size when the shift begins. */
+#manager{display:grid}
+#brief,#playShift{grid-area:1/1}
+body[data-state=manager-brief] #playShift[hidden]{display:flex!important;visibility:hidden}
+#brief{justify-content:center;gap:clamp(28px,5vw,72px)}
+#brief h2{margin:0;font-size:clamp(24px,2.7vw,36px);white-space:nowrap}
+#brief .hot{flex:0 1 360px;min-height:66px;font-size:22px;letter-spacing:.06em;border-radius:17px;box-shadow:0 5px #a5361f}
+#meet span{font-size:13px;font-weight:bold}
 #meters{flex:1;min-width:0}
 #meters .barline{margin-bottom:14px;font-weight:900;font-size:16px;gap:10px}
 #meters b{width:4ch;text-align:right;font:900 17px monospace}
@@ -163,12 +164,14 @@ body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 #again{flex-wrap:wrap;justify-content:center}
 #again button{flex:1}
 #veil #resetShift{margin:9px auto 0;background:#e1ede3;color:#174d49}
-#routes{display:flex;gap:10px;align-items:center}
+/* As high as the pause button that takes this place, or the picture would jump. */
+#routes{display:flex;gap:10px;align-items:center;min-height:44px}
 #routes:has(#story[hidden]){display:none}
 #switchShift{background:#ebefe4;color:#20534d;border:1px solid #c1d4c6;font-size:14px;pointer-events:auto}
 .handover .brand small{background:#243f50;color:#ffdb8d}
 .handover #timer{border:2px solid #ffefcc8c;letter-spacing:.04em}
 body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:12px;padding:5px 9px}
+@media(max-width:720px){#routes{min-height:42px}}
 @media(max-width:740px){
  #routes{gap:6px}
  #routes button{padding:8px;font-size:12px}
@@ -184,7 +187,6 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
 }
 @media(max-width:900px){
  .desk{gap:3%;padding:15px 2.6% max(17px,env(safe-area-inset-bottom))}
- #people{gap:5px}#people span{font-size:12px}
  .desk button{font-size:15px}#controls kbd{display:none}#controls{gap:7px}
  #meters .barline{gap:5px;font-size:14px}#meters b{font-size:14px}
  #pace{font-size:12px}
@@ -193,8 +195,9 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
  .manager header{padding:8px 4%}
  #story{padding:9px;font-size:13px}
  .desk{flex-direction:column;align-items:stretch;gap:13px;padding:14px 4% max(18px,env(safe-area-inset-bottom))}
- .brief-right{border:0;border-top:1px solid #dfdecb;padding:10px 0 0}
- .desk p,#trait{margin-top:5px;font-size:13px}.brief-right b{font-size:16px}
+ #brief{justify-content:center;gap:18px}#brief h2{justify-content:center;font-size:clamp(22px,7vw,32px)}
+ #brief .hot{flex:none;min-height:58px;font-size:20px}
+ .desk p{margin-top:5px;font-size:13px}
  #meters .barline{margin-bottom:7px;gap:9px}
  #controls button{min-height:56px}
  #meet span{font-size:clamp(9px,2.8vw,12px)}
@@ -203,21 +206,20 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
 }
 @media(max-height:700px) and (orientation:portrait){
  .desk{padding-block:9px 13px;gap:7px}
- .desk h2{margin-bottom:5px}.brief-right{padding-top:5px}
- .desk #people div,.desk .hot{padding-block:5px}
+ .desk h2{margin-bottom:5px}
+ .desk .hot{padding-block:5px}
  #signal,#timer{font-size:13px;padding:4px 8px}
  #speech{font-size:12px;top:15%}
 }
 @media(max-height:530px) and (orientation:landscape){
  .manager .brand{display:none}
- body.manager header{justify-content:flex-end;padding:4px 8px}
+ body.manager header{justify-content:flex-end;padding:4px 8px}#routes{min-height:0}
  #story{padding:6px 10px;font-size:12px}
  .desk{padding:7px 2% 11px;gap:2%}
- .desk p,#trait{font-size:12px;margin-top:4px}
- .desk #people div,.desk .hot{padding:5px 2px;font-size:14px}
- #people span{font-size:11px}
- .desk h2,.brief-right b{font-size:15px;margin-bottom:4px}
- #startShift{margin-top:5px}
+ .desk p{font-size:12px;margin-top:4px}
+ .desk .hot{padding:5px 2px;font-size:14px}
+ .desk h2{font-size:15px;margin-bottom:4px}
+ #brief h2{font-size:22px}#brief .hot{flex-basis:260px;min-height:50px;font-size:18px}
  #meters .barline{margin-bottom:7px}
  #timer{left:1%;transform:none;font-size:12px;padding:4px 8px}
  #signal{bottom:2%;padding:4px 8px;font-size:14px}
@@ -226,7 +228,7 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
  #again{width:36%;gap:4px}
 }
 @media(max-width:640px) and (orientation:landscape){
- #meet span{font-size:9px}#people span{font-size:10px}.desk p,#trait{font-size:10px}
+ #meet span{font-size:9px}.desk p{font-size:10px}
 }
 #epilogue:not(:empty){font-size:clamp(13px,1.5vw,19px);color:#ffe1a1;margin:10px auto 0;line-height:1.6;text-wrap:balance}
 body[data-state=caught] #ending{font-size:clamp(20px,3vw,39px);text-wrap:balance}
@@ -261,7 +263,6 @@ footer section{display:grid}
 body:not([data-state=ready]) #employeeCard,body[data-state=ready] #employeePlay{visibility:hidden}
 .lesson h2{display:flex;align-items:center;gap:.55em;letter-spacing:.02em;font-size:clamp(19px,2vw,26px)}
 .lesson h2 span{flex:none;font-size:.61em;letter-spacing:.06em;background:#234d48;color:#fff7da;border-radius:7px;padding:.34em .62em}
-.lesson p{font-size:clamp(13px,1.25vw,16px);text-wrap:pretty}
 .tips{display:flex;gap:8px}
 .tips b{font-size:clamp(13px,1.35vw,17px);display:flex;gap:.48em;align-items:center;background:#fae7bc;color:#77421a;padding:.45em .78em;border-radius:9px}
 .tips b:before{content:"";border:solid currentColor;border-width:0 3px;height:.78em;width:3px}
@@ -277,11 +278,9 @@ body:not([data-state=ready]) #employeeCard,body[data-state=ready] #employeePlay{
 @media(max-width:710px) and (orientation:portrait){
  .lesson h2{font-size:clamp(16px,5vw,21px);margin-bottom:8px}
  .tips{gap:6px}.lesson .tips b{font-size:clamp(12px,3.5vw,16px)}
- .lesson .hot{font-size:17px}
 }
 @media(max-height:700px) and (orientation:portrait){
  .lesson .tips b{padding:.34em .42em}.lesson h2{margin-bottom:5px}
- .lesson p,#trait{font-size:12px}
 }
 @media(max-height:530px) and (orientation:landscape){
  body:not(.manager,.film) header{position:static;flex-wrap:nowrap;height:40px;padding:3px 2%;gap:0;flex-shrink:0}
@@ -291,14 +290,12 @@ body:not([data-state=ready]) #employeeCard,body[data-state=ready] #employeePlay{
  body:not(.manager,.film) nav button{padding:6px}
  .lesson h2{font-size:16px;margin-bottom:5px}
  .lesson .tips b{padding:.34em .5em;font-size:12px}
- .lesson p,#trait{font-size:12px}
 }
 @media(max-width:650px) and (orientation:landscape){
  body:not(.manager,.film) header:has(nav:not([hidden])) .brand{display:none}
  body:not(.manager,.film) header:has(nav:not([hidden])) nav{width:100%}
  body:not(.manager,.film) nav button{flex:1}
  .lesson .tips b{font-size:11px}
- .lesson p,#trait{font-size:11px}
 }
 
 /* The first level: the shelf, the hold button, the badge at the finger and the progress bar.
@@ -366,17 +363,72 @@ body[data-alert=true] #badge{background:#db472c;animation:shake .16s linear infi
 @media(hover:none){#hold kbd{display:none}}
 @media(prefers-reduced-motion:reduce){.crank,.pole,.wheel,.waves,.wind,.rod .mail,.hand .mail,.palm,#badge{animation:none!important}.car.on .waves,.car.on .wind{opacity:1}.car.on .mail{animation:none;transform:translate(48px,7px)}}
 
-/* The first level in the game: where the shelf, the hold button and the progress bar (gadget.css) go. */
+/* Casting with the fishing rod (casting.js): what has to go in, the clock, and the strength.
+   The game (game.html) and the trial (angler.html) both use it, together with gadget.css. */
+/* Two rows of a fixed height, so the picture keeps its size when their contents change. */
+#casting{display:grid;grid-template-rows:48px 62px;align-items:center;min-width:0}
+#casting>*{min-width:0}#title,#hud{grid-area:1/1}#gauge{grid-area:2/1}
+#casting[data-stage=over] #hud{grid-area:2/1}#casting[data-stage=ready] #hud,#casting[data-stage=playing] #title,#casting[data-stage=over] #gauge{visibility:hidden}
+#title{margin:0;font-size:clamp(18px,1.9vw,25px);line-height:1.3;font-weight:900;letter-spacing:.04em}
+#title b{color:#c9301c}
+.casting #mark{transform:translate(-50%,-50%) rotate(12deg);line-height:1}
+#hud{display:flex;align-items:center;justify-content:space-between;gap:12px}#goods{display:flex;gap:8px}
+.good{position:relative;width:56px;height:46px;display:grid;place-items:center;border-radius:12px;background:#fff;border:3px solid #e8dcc0;transition:transform .2s,border-color .2s,background .2s}
+.good svg{width:40px;height:34px;overflow:visible;opacity:.32;filter:grayscale(1);fill:#000;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter}.good.now svg,.good.done svg{opacity:1;filter:none}
+.good.now{border-color:#e95c30;background:#fff1d8;transform:scale(1.06)}.good.done{border-color:#21877b;background:#dff0e4}
+.good.done:after{content:"✓";position:absolute;right:-7px;top:-9px;width:21px;height:21px;border-radius:50%;background:#21877b;color:#fff;font:900 14px/21px Arial,sans-serif;text-align:center}
+#clock{font:900 clamp(19px,1.9vw,25px) Consolas,monospace;letter-spacing:.03em;border-radius:10px;padding:5px 11px;background:#254b46;color:#fff5d5;white-space:nowrap}
+#clock.hurry{background:#c9301c;animation:beat .5s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.06)}}
+#casting[data-end=late] #clock{background:#c9301c}
+/* The strength. The pin shows how strong the last throw was. */
+#gauge{padding-top:21px}
+#gauge .track{height:30px;border-radius:15px;background:#e2e6d7;box-shadow:inset 0 2px 3px #32493430;overflow:visible}
+#gauge i{position:relative;border-radius:15px;background:linear-gradient(90deg,#ffc62e,#f58a2c 55%,#d8402a) 0/var(--w,100%) 100% no-repeat}
+#gauge i:after{content:"";position:absolute;right:-3px;top:-5px;bottom:-5px;width:6px;border-radius:4px;background:#193e40;box-shadow:0 0 0 2px #fffaf0}
+#gauge i[style*="width: 0%"]:after{display:none}
+#gauge u{position:absolute;top:8px;bottom:8px;width:2px;margin-left:-1px;background:#19404026}
+#zone{position:absolute;top:-3px;bottom:-3px;border-radius:9px;background:#21877b4d;border:3px solid #21877b}
+#pin{position:absolute;bottom:100%;margin-bottom:3px;transform:translateX(-50%);font-size:12px;line-height:17px;font-weight:900;color:#fff;border-radius:7px;padding:0 7px;white-space:nowrap;background:#5d7774}
+#pin:after{content:"";position:absolute;left:50%;top:100%;margin-left:-1.5px;width:3px;height:36px;background:inherit;opacity:.8}
+#pin[data-kind=in]{background:#21877b}#pin[data-kind=short]{background:#2f74a8}#pin[data-kind=far]{background:#c9301c}
+#hold.wait{background:#d98a6b;box-shadow:0 6px #b3694d}
+/* A word where it has come down. */
+#pop{position:absolute;transform:translate(-50%,-50%);opacity:0;pointer-events:none;font-weight:900;font-size:clamp(24px,3.2vw,42px);white-space:nowrap;letter-spacing:.05em;color:#21877b;text-shadow:2px 2px #fffef5,-2px -2px #fffef5,2px -2px #fffef5,-2px 2px #fffef5,0 3px #fffef5,3px 0 #fffef5,-3px 0 #fffef5}
+#pop.short{color:#2f74a8}#pop.far{color:#c9301c}#pop.go{animation:pop 1.05s ease-out both}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%) scale(.5)}14%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}24%{transform:translate(-50%,-70%) scale(1)}72%{opacity:1}to{opacity:0;transform:translate(-50%,-130%)}}
+/* The picture on the button: the rod goes back, and the dots show where the letter will fly. */
+.throw{transform-origin:20px 68px;transform:rotate(14deg)}.bait{transform-origin:42px 12px;transform:rotate(-14deg)}.way{opacity:0;transition:opacity .15s}
+.cast.on .throw{transform:rotate(-30deg);animation:strain .12s ease-in-out .2s infinite alternate}.cast.on .bait{transform:rotate(38deg)}.cast.on .way{opacity:1;animation:way .5s linear infinite}
+@keyframes strain{from{transform:rotate(-30deg)}to{transform:rotate(-33deg)}}@keyframes way{to{stroke-dashoffset:-14.2}}
+@media(prefers-reduced-motion:reduce){.cast.on .throw,.cast.on .way,#clock.hurry{animation:none!important}}
+@media(max-width:720px) and (orientation:portrait){#title{text-align:center}}
+@media(max-width:350px){.good{width:48px}#clock{font-size:17px;padding:5px 8px}}
+@media(max-height:640px) and (orientation:portrait){#casting{grid-template-rows:44px 56px}.good{height:40px}}
+@media(max-height:530px) and (orientation:landscape){
+ #casting{grid-template-rows:36px 48px}#title{font-size:16px}#gauge{padding-top:18px}#gauge .track{height:24px}#pin:after{height:30px}
+ .good{width:46px;height:34px;border-width:2px}.good svg{width:32px;height:26px}#clock{font-size:17px;padding:3px 9px}
+}
+@media(max-width:640px) and (orientation:landscape){#goods{gap:5px}}
+
+/* The first level in the game: where the shelf, the hold button, the progress bar (gadget.css) and the panel of the
+   fishing rod (casting.css) go. */
 footer{gap:5%;padding:15px 4% max(20px,env(safe-area-inset-bottom));width:min(100%,1120px)}
 section{flex:1.25;min-width:0}
-#hold{flex:1;min-width:270px}
+/* 28px: the padding of the button, so that it is as wide as it was without this box around it. */
+#act{flex:1 1 28px;min-width:270px;display:grid}#act .off{visibility:hidden}#hold,#onceMore{grid-area:1/1}
+/* Six o'clock, and not everything is in. */
+#onceMore{color:#fff;border-radius:22px;font-size:23px;letter-spacing:.06em;background:#225b53;box-shadow:0 6px #143d38}#onceMore:active{transform:translateY(5px);box-shadow:0 1px #143d38}
 #employeeCard h2{margin-bottom:8px}#employeeCard .tips{margin-bottom:10px}
 #employeePlay{width:100%;padding-top:22px}
-.film .say,.manager .say{display:none}
+/* The rod is a game of its own, with its own lesson and panel. All of them share one cell, so the picture keeps its size. */
+#casting{grid-area:1/1;align-self:center;width:100%}
+body[data-state=ready] #casting,body:not(.casting) #casting,.casting #employeePlay{visibility:hidden}
+.casting .forHolding,body:not(.casting) .forCasting{display:none}
+.film :is(.say,#pop),.manager :is(.say,#pop){display:none}
 @media(max-width:720px) and (orientation:portrait){
  footer{align-items:stretch;gap:13px;padding:11px 5% max(18px,env(safe-area-inset-bottom))}section{flex:none}
  #employeeCard h2,#employeeCard .tips{justify-content:center}.pick{max-width:none}
- #hold{flex:none;min-width:0;min-height:88px}#hold kbd{display:none}
+ #act{flex:none;min-width:0}#hold{min-height:88px}#hold kbd{display:none}
 }
 @media(max-width:350px){.pick svg{width:58px;height:45px}}
 @media(max-height:700px) and (orientation:portrait){
@@ -388,9 +440,9 @@ section{flex:1.25;min-width:0}
  footer{padding:6px 3% 9px;gap:3%}#hold kbd{display:none}
  #employeeCard h2{margin-bottom:4px}#employeeCard .tips{margin-bottom:5px}
  .pick{flex-direction:row;justify-content:center;gap:5px;padding:2px 5px;font-size:13px}.pick svg{width:42px;height:32px}
- #hold{min-width:210px;min-height:68px;font-size:19px;gap:11px;border-radius:17px}#hold .plate{padding:4px 6px;border-radius:12px}#hold .plate svg{width:70px;height:54px}
+ #act{min-width:210px}#onceMore{font-size:19px;border-radius:17px}#hold{min-height:68px;font-size:19px;gap:11px;border-radius:17px}#hold .plate{padding:4px 6px;border-radius:12px}#hold .plate svg{width:70px;height:54px}
 }
-@media(max-width:650px) and (orientation:landscape){#hold{flex:none;min-width:180px;font-size:17px;gap:8px}#hold .plate svg{width:56px;height:43px}.pick{gap:3px;padding-inline:2px}.pick svg{width:36px;height:28px}}
+@media(max-width:650px) and (orientation:landscape){#act{flex:none;min-width:180px}#hold{font-size:17px;gap:8px}#hold .plate svg{width:56px;height:43px}.pick{gap:3px;padding-inline:2px}.pick svg{width:36px;height:28px}}
 
 /* One embedded illustration. Its right 1031 x 941 area doubles as the phone scene. */
 .atHome{overflow:hidden}
@@ -582,11 +634,12 @@ body[data-sound=off] .speaker{color:#a43d19}
 <button id="tryShift" hidden>直接玩新手主管篇 ›</button>
 <div id="shiftHUD" hidden><div id="timer"></div><div id="speech"></div><div id="signal" role="status"></div>
 <button id="replayEnd" hidden>↻ 重播結局</button></div>
-<div id="veil" hidden><div><h2>暫停一下</h2><p>繼續後，記得重新按住伸手。</p><button id="resume">繼續上班</button><button id="resetShift" hidden>返回巡視說明</button></div></div></main>
+<div id="veil" hidden><div><h2>暫停一下</h2><p>繼續後，記得重新按住伸手。</p><button id="resume">繼續上班</button><button id="resetShift" hidden>回到開始前</button></div></div></main>
 <footer><section>
 <div id="employeeCard" class="lesson byHolding">
- <h2><span>第 1 關</span>把辭呈偷塞進主管口袋</h2>
- <div class="tips"><b>背對你，按住塞信</b><b>轉肩膀，放開收手</b></div>
+ <h2><span>第 1 關</span><b class="forHolding">把辭呈偷塞進主管口袋</b><b class="forCasting">六點前，把三樣東西拋進口袋</b></h2>
+ <div class="tips forHolding"><b>背對你，按住塞信</b><b>轉肩膀，放開收手</b></div>
+ <div class="tips forCasting"><b>按住蓄力，放開拋出</b><b>轉肩膀，放開收竿</b></div>
  <div id="shelf" role="group" aria-label="選擇塞信的方法"></div>
 </div>
 <div id="employeePlay"><div class="bar">
@@ -594,20 +647,17 @@ body[data-sound=off] .speaker{color:#a43d19}
  <svg viewBox="0 0 46 34" aria-hidden="true"><path d="M3 6h40v18a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8z" fill="#254858"/><rect x="2" y="2" width="42" height="8" rx="3" fill="#46968e"/><circle cx="8" cy="6" r="2" fill="#ffb853"/><circle cx="38" cy="6" r="2" fill="#ffb853"/></svg>
  <output>0%</output></div>
 </div>
+<!-- With the fishing rod: what has to go in, the clock and the strength (casting.js). -->
+<div id="casting"></div>
 </section>
-<button id="hold" type="button"><span class="plate"></span><span class="word"><span id="verb"></span><kbd>空白鍵</kbd></span></button>
+<div id="act"><button id="hold" type="button"><span class="plate"></span><span class="word"><span id="verb"></span><kbd>空白鍵</kbd></span></button>
+<button id="onceMore" class="off" type="button" inert>再玩一次</button></div>
 </footer>
 <div id="badge" aria-hidden="true" hidden><span></span></div>
 <div id="manager" hidden>
  <div id="brief" class="desk lesson">
-  <div class="brief-left"><h2><span>第 2 關</span>守住口袋 25 秒</h2>
-   <div class="tips"><b>只抬手，放他走</b><b>信伸向口袋，回頭攔！</b></div>
-   <p>看信封，別只看道具。每人次只能回頭一次，誤抓會增加團隊決心。</p>
-  </div>
-  <div class="brief-right">
-   <div id="people"><div>阿衝<span>突然加速</span></div><div>小悠<span>低頭裝忙</span></div><div>阿烈<span>抬手試探</span></div></div>
-   <p id="trait">共 6 人次。漏攔時可用一次「拉去開會」降低塞信進度。</p>
-   <button id="startShift" class="hot">開始巡視 <kbd>空白鍵</kbd></button></div>
+  <h2><span>第 2 關</span>守住口袋 25 秒</h2>
+  <button id="startShift" class="hot">開始巡視 <kbd>空白鍵</kbd></button>
  </div>
  <div id="playShift" class="desk" hidden>
   <div id="meters">
@@ -622,7 +672,7 @@ body[data-sound=off] .speaker{color:#a43d19}
  </div>
  <div id="shiftResult" class="desk" hidden>
   <div aria-live="polite"><b id="outcome"></b><h2 id="punch"></h2><p id="why"></p><p id="score"></p></div>
-  <div id="again"><button id="retry" class="hot">再玩一次</button><button id="choose">巡視說明</button></div>
+  <div id="again"><button id="retry" class="hot">再玩一次</button><button id="choose">回到開始前</button></div>
  </div>
 </div>
 <!-- The third level puts its own page in here (last-level.js). -->
@@ -630,5 +680,5 @@ body[data-sound=off] .speaker{color:#a43d19}
 <script>window.sounds={"tracks":{"home":{"length":53.333333333333336,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38,42,46,50],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,623901,683146,742391,792494]},"employee":{"length":33.10344671201814,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,492977]},"shift":{"length":26.666666666666668,"loop":true,"cuts":[0,2,6,10,14,18,22],"ends":[31451,90696,149941,209186,268431,327676,396430]},"handover":{"length":40,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,596107]},"intro":{"length":18,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,268431]},"won":{"length":14.2,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,212112]},"trainee":{"length":13.39997732426304,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,200775]},"senior":{"length":16.6,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,249049]},"caught":{"length":9.4,"loop":false,"cuts":[0,2,6],"ends":[31451,90696,141530]},"fail":{"length":4.999977324263039,"loop":false,"cuts":[0,2],"ends":[31451,76799]},"success":{"length":5.4,"loop":false,"cuts":[0,2],"ends":[31451,82285]},"perfect":{"length":11.8,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,178466]},"alarm":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"buzz":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"foley":{"length":15,"loop":false,"cuts":[0,2,6,10],"ends":[17972,51826,85680,127684]}},"files":{"alarm":"audio/alarm.mp3?v=ff21b48c","buzz":"audio/buzz.mp3?v=d3d0d95f","caught":"audio/caught.mp3?v=b0da7a54","employee":"audio/employee.mp3?v=c60d237f","fail":"audio/fail.mp3?v=d9340e10","foley":"audio/foley.mp3?v=49d71d7b","handover":"audio/handover.mp3?v=f7a6e1ee","home":"audio/home.mp3?v=01ee3d43","intro":"audio/intro.mp3?v=12f192d7","perfect":"audio/perfect.mp3?v=bf173341","senior":"audio/senior.mp3?v=6bb1b3af","shift":"audio/shift.mp3?v=8fb78601","success":"audio/success.mp3?v=c24d940d","trainee":"audio/trainee.mp3?v=dcb793b8","won":"audio/won.mp3?v=564e7394"}}</script>
 <script>(()=>{var r=o=>document.querySelector(o);function k(o){let d=r("#lobby"),n=r("#career"),e=r("#whisper"),f={gossip:["\u6211\u8CED\u4ED6\u4ECA\u5929\u8D70\u5F97\u6389\u3002","\u5653\uFF01\u4E3B\u7BA1\u5728\u770B\u9019\u908A\u3002","\u4ED6\u6210\u529F\u7684\u8A71\uFF0C\u4E0B\u4E00\u500B\u63DB\u6211\u3002"],wallClock:["\u9019\u4E00\u5206\u9418\uFF0C\u5DF2\u7D93\u904E\u4E86\u4E09\u5E74\u3002","\u96E2\u4E0B\u73ED\u9084\u6709 60 \u79D2\u2026\u2026\u53C8\u662F 60 \u79D2\u3002"],copier:["\u52A0\u73ED\u55AE\u5DF2\u5217\u5370 99 \u4EFD\u3002","\u5361\u7D19\u8ACB\u627E\u7E3D\u52D9\u3002\u7E3D\u52D9\u5DF2\u96E2\u8077\u3002"],letter:["\u96E2\u8077\u539F\u56E0\u5BEB\u300C\u60F3\u6E96\u6642\u4E0B\u73ED\u300D\u53EF\u4EE5\u55CE\uFF1F","\u62DC\u8A17\uFF0C\u9019\u6B21\u4E00\u5B9A\u8981\u585E\u9032\u53BB\u2026\u2026"],boss:["\u600E\u9EBC\u53C8\u6709\u4EBA\u60F3\u8DDF\u6211\u804A\u4E94\u5206\u9418\uFF1F","\u5947\u602A\uFF0C\u6211\u7684\u53E3\u888B\u600E\u9EBC\u6108\u4F86\u6108\u91CD\uFF1F"]},a,s;function l(){clearTimeout(a),clearTimeout(s),e.hidden=!0}function u(t){l();let c=f[t.id];e.textContent=c[0],c.push(c.shift()),e.hidden=!1;let i=r("#officeArt").getBoundingClientRect(),h=t.getBoundingClientRect(),y=h.x+h.width/2-i.x,b=Math.max(8,Math.min(y-e.offsetWidth/2,i.width-e.offsetWidth-8)),w=t.id!=="wallClock";e.style.left=b+"px",e.style.top=(w?h.y-i.y-e.offsetHeight-6:h.bottom-i.y+6)+"px",e.style.setProperty("--tip",y-b+"px"),e.classList.toggle("below",!w),a=setTimeout(l,3e3)}for(let t of d.querySelectorAll(".secret"))t.onclick=()=>u(t);function m(t,c){l(),n.open&&n.close(),d.hidden=!0,document.body.classList.remove("atHome"),o(t,c)}return r("#clockIn").onclick=()=>m("intro",!0),r("#historyBtn").onclick=()=>{l(),n.showModal()},r("#closeCareer").onclick=()=>n.close(),n.onclick=t=>{let c=t.target.closest("button");if(c?.dataset.lesson&&m(c.dataset.lesson,!1),c?.dataset.film&&m(c.dataset.film,!0),t.target===n){let i=n.getBoundingClientRect();(t.clientX<i.left||t.clientX>i.right||t.clientY<i.top||t.clientY>i.bottom)&&n.close()}},window.addEventListener("resize",l),{get open(){return!d.hidden},show(){document.body.classList.add("atHome"),document.body.dataset.state="home",document.body.dataset.alert=!1,d.hidden=!1,matchMedia("(prefers-reduced-motion: reduce)").matches||(s=setTimeout(()=>u(r("#gossip")),6500))},key(t){if(!n.open){if(t.code==="Escape"){l();return}!t.target.closest("button")&&["Space","Enter"].includes(t.code)&&(t.preventDefault(),r("#clockIn").click())}}}}var p=document.querySelector("#loading"),x,g,v=k((...o)=>{g=o,x?.(...o)}),C=["#senior","#story","#shift","#handover"].includes(location.hash);C||v.show();window.front={home:v,open(o){x=o,document.body.classList.remove("waiting"),p.remove(),g&&o(...g)},async load(o,d,n){C||await new Promise(a=>{let s=new Image;s.onload=s.onerror=a,s.src=n});let e=o;try{let a=await fetch(o);if(!a.ok)throw Error(a.status);let s=[],l=a.body.getReader();for(let u=0;;){let{done:m,value:t}=await l.read();if(m)break;s.push(t),u+=t.length,p.textContent="\u6E96\u5099\u4E0A\u73ED\u4E2D\u2026 "+Math.min(99,Math.floor(u/d*100))+"%"}e=URL.createObjectURL(new Blob(s,{type:"text/javascript"}))}catch{}let f=document.createElement("script");f.onerror=()=>{p.textContent="\u7DB2\u8DEF\u65B7\u4E86\uFF0C\u9EDE\u9019\u88E1\u518D\u8A66\u4E00\u6B21",p.onclick=()=>location.reload()},f.src=e,document.body.append(f)}};})();
 </script>
-<script>front.load("game.js?v=2f01cf70",942326,"home.webp?v=b94611c4")</script>
+<script>front.load("game.js?v=3430537b",973295,"home.webp?v=b94611c4")</script>
 </html>
