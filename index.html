@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>辭職塞塞樂｜打卡上班 v25</title>
+<title>辭職塞塞樂｜打卡上班 v28</title>
 <link rel="preload" as="image" href="home.webp?v=b94611c4" fetchpriority="high">
 <link rel="icon" href="data:,">
 <style>
@@ -118,16 +118,12 @@ body[data-state=senior] #ending{font-size:clamp(17px,2.65vw,32px);text-wrap:bala
 body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 .manager footer,.manager #mark,.manager #pause[hidden]{display:none!important}
 .manager main{cursor:auto;min-height:0}
-#story,#tryShift,#resetShift{font-size:14px;background:#225b53;color:#fffaf0;pointer-events:auto}
+#story,#tryShift{font-size:14px;background:#225b53;color:#fffaf0;pointer-events:auto}
 #tryShift{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);box-shadow:0 3px #113e3d;padding:9px 18px}
 #shiftHUD{position:absolute;inset:0;pointer-events:none;text-align:center;font-weight:900}
-#timer,#signal,#speech{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:97%;border-radius:12px;line-height:1.35}
+#timer{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:97%;border-radius:12px;line-height:1.35}
 #timer{top:3%;color:#ffebba;background:#163e40f2;border:1px solid #fff4db63;font-size:clamp(13px,1.1vw,18px);padding:6px 16px;font-variant-numeric:tabular-nums}
-#signal{bottom:4%;background:#fff7e2;color:#214a43;font-size:clamp(16px,1.6vw,24px);padding:8px 21px;box-shadow:0 3px 0 #63422d5e}
-#speech{top:17%;background:#fffef5;padding:9px 16px;font-size:clamp(14px,1.4vw,20px);box-shadow:0 3px 0 #6138263b}
-#speech:after{content:'';position:absolute;left:66%;top:98%;border:9px solid transparent;border-top-color:#fffef5}
 #shiftHUD div:empty{display:none}
-#shiftHUD[data-phase=rage] #signal{background:#a52f1d;color:white}
 #manager{border-top:1px solid #d3cfbc;background:#fffaf0}
 .desk{display:flex;align-items:center;justify-content:space-between;gap:4%;width:min(100%,1120px);margin:auto;padding:20px 3% max(23px,env(safe-area-inset-bottom))}
 .desk h2{margin:0 0 10px;letter-spacing:.04em}
@@ -137,33 +133,10 @@ body.manager header{height:auto;flex-wrap:nowrap;justify-content:space-between}
 .desk button:active:not(:disabled){transform:translateY(2px)}
 .desk .hot{background:#df5024;border-color:#ce451c;color:#fff;box-shadow:0 4px #a5361f;font-size:18px;padding:10px 17px}
 #again{display:flex;gap:9px}
-/* Before the shift: the title and the button side by side, in the middle. The controls of the shift lie
-   unseen in the same cell, so the picture keeps its size when the shift begins. */
-#manager{display:grid}
-#brief,#playShift{grid-area:1/1}
-body[data-state=manager-brief] #playShift[hidden]{display:flex!important;visibility:hidden}
-#brief{justify-content:center;gap:clamp(28px,5vw,72px)}
-#brief h2{margin:0;font-size:clamp(24px,2.7vw,36px);white-space:nowrap}
-#brief .hot{flex:0 1 360px;min-height:66px;font-size:22px;letter-spacing:.06em;border-radius:17px;box-shadow:0 5px #a5361f}
-#meet span{font-size:13px;font-weight:bold}
-#meters{flex:1;min-width:0}
-#meters .barline{margin-bottom:14px;font-weight:900;font-size:16px;gap:10px}
-#meters b{width:4ch;text-align:right;font:900 17px monospace}
-#mailFill,#willFill{height:100%;border-radius:10px;background:repeating-linear-gradient(120deg,#268372 0 12px,#349383 12px 24px)}
-#willFill{background:#e79930}
-#meters .danger{background:#c53d24}
-#pace{color:#45635c;font-size:14px;font-weight:bold}
-#controls{flex:1.15;display:flex;gap:12px;align-items:stretch}
-#controls button{flex:1;min-height:64px;padding:9px 5px}
-#meet{flex-direction:column;gap:4px;background:#ffedce;border-color:#dfbe86;color:#713713}
-#meet kbd{padding:1px 5px;font-size:12px;border:1px solid currentColor;margin-right:5px}
-#meet span{font-size:clamp(11px,1vw,13px)}
-#controls button:disabled{color:#556660;background:#edece1;border-color:#d3d4c8;cursor:default;box-shadow:none}
 #outcome{color:#b33b1e;font-size:14px;letter-spacing:.08em}
 #punch{margin:6px 0 0}
 #again{flex-wrap:wrap;justify-content:center}
 #again button{flex:1}
-#veil #resetShift{margin:9px auto 0;background:#e1ede3;color:#174d49}
 /* As high as the pause button that takes this place, or the picture would jump. */
 #routes{display:flex;gap:10px;align-items:center;min-height:44px}
 #routes:has(#story[hidden]){display:none}
@@ -187,29 +160,21 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
 }
 @media(max-width:900px){
  .desk{gap:3%;padding:15px 2.6% max(17px,env(safe-area-inset-bottom))}
- .desk button{font-size:15px}#controls kbd{display:none}#controls{gap:7px}
- #meters .barline{gap:5px;font-size:14px}#meters b{font-size:14px}
- #pace{font-size:12px}
+ .desk button{font-size:15px}
 }
 @media(max-width:710px) and (orientation:portrait){
  .manager header{padding:8px 4%}
  #story{padding:9px;font-size:13px}
  .desk{flex-direction:column;align-items:stretch;gap:13px;padding:14px 4% max(18px,env(safe-area-inset-bottom))}
- #brief{justify-content:center;gap:18px}#brief h2{justify-content:center;font-size:clamp(22px,7vw,32px)}
- #brief .hot{flex:none;min-height:58px;font-size:20px}
  .desk p{margin-top:5px;font-size:13px}
- #meters .barline{margin-bottom:7px;gap:9px}
- #controls button{min-height:56px}
- #meet span{font-size:clamp(9px,2.8vw,12px)}
- #timer{top:4%}#signal{bottom:4%;padding:7px 12px;font-size:15px}#speech{top:16%;padding:6px 10px}
+ #timer{top:4%}
  #again{gap:6px}#again button{padding:9px}
 }
 @media(max-height:700px) and (orientation:portrait){
  .desk{padding-block:9px 13px;gap:7px}
  .desk h2{margin-bottom:5px}
  .desk .hot{padding-block:5px}
- #signal,#timer{font-size:13px;padding:4px 8px}
- #speech{font-size:12px;top:15%}
+ #timer{font-size:13px;padding:4px 8px}
 }
 @media(max-height:530px) and (orientation:landscape){
  .manager .brand{display:none}
@@ -219,16 +184,11 @@ body[data-state=manager-result] #timer{left:2%;top:2%;transform:none;font-size:1
  .desk p{font-size:12px;margin-top:4px}
  .desk .hot{padding:5px 2px;font-size:14px}
  .desk h2{font-size:15px;margin-bottom:4px}
- #brief h2{font-size:22px}#brief .hot{flex-basis:260px;min-height:50px;font-size:18px}
- #meters .barline{margin-bottom:7px}
  #timer{left:1%;transform:none;font-size:12px;padding:4px 8px}
- #signal{bottom:2%;padding:4px 8px;font-size:14px}
- #speech{left:2%;transform:none;max-width:27%;top:24%;padding:6px;font-size:12px}
- #controls button{min-height:46px;padding:4px;font-size:14px}
  #again{width:36%;gap:4px}
 }
 @media(max-width:640px) and (orientation:landscape){
- #meet span{font-size:9px}.desk p{font-size:10px}
+ .desk p{font-size:10px}
 }
 #epilogue:not(:empty){font-size:clamp(13px,1.5vw,19px);color:#ffe1a1;margin:10px auto 0;line-height:1.6;text-wrap:balance}
 body[data-state=caught] #ending{font-size:clamp(20px,3vw,39px);text-wrap:balance}
@@ -446,7 +406,7 @@ body[data-state=ready] #casting,body:not(.casting) #casting,.casting #employeePl
 
 /* One embedded illustration. Its right 1031 x 941 area doubles as the phone scene. */
 .atHome{overflow:hidden}
-/* The home page, or the third level with a page of its own, is in front. */
+/* The home page, or the second or third level with a page of its own, is in front. */
 .atHome>:is(header,main,footer,#manager),.drawing>:is(header,main,footer,#manager){display:none!important}
 #lobby{grid-template:100% / 100%;position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#183735;isolation:isolate}
 #lobby:before{content:"";position:absolute;inset:-35px;z-index:-1;background:center/cover;filter:blur(25px) brightness(.62)}
@@ -532,7 +492,7 @@ body[data-state=ready] #casting,body:not(.casting) #casting,.casting #employeePl
 }
 #goHome{background:#e5eedf;color:#21534c;pointer-events:auto;padding:8px 10px;font-size:14px;gap:5px;border-radius:10px}
 #goHome svg,.row [data-home] svg{display:block!important;width:18px;transform:none}
-body:is([data-state="playing"],[data-state="manager-active"]) #goHome{visibility:hidden}
+body[data-state="playing"] #goHome{visibility:hidden}
 @media(max-width:1050px){.brand small{display:none}}
 @media(max-width:845px){
  #goHome{font-size:0;gap:0}.brand{gap:6px}
@@ -552,9 +512,7 @@ body:is([data-state="playing"],[data-state="manager-active"]) #goHome{visibility
  #goHome{font-size:0;gap:0;padding:7px;margin-right:4px}
  .manager #goHome{background:#fff7e2}
  /* The timer starts after the home and sound buttons. */
- body.manager:not([data-state=manager-active]) #timer{left:92px;max-width:calc(100% - 280px)}
- body[data-state=manager-active] #goHome{display:none}
- body[data-state=manager-active] #timer{left:56px;max-width:calc(100% - 120px)}
+ body.manager #timer{left:92px;max-width:calc(100% - 280px)}
  .manager .speaker{width:36px;height:36px}
  .manager header{justify-content:space-between!important}
 }
@@ -566,10 +524,46 @@ body[data-sound=off] .speaker{color:#a43d19}
 #lobby .speaker{position:absolute;z-index:2;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:46px;height:46px;background:#fffae8;box-shadow:0 3px 8px #351b1240}
 .waiting>:is(header,footer){display:none}
 .waiting #loading{font-weight:900;font-size:clamp(18px,2.4vw,28px);font-variant-numeric:tabular-nums}
-/* Covered by the page of the last level as soon as that is ready. */
-#last>p{display:grid;place-items:center;height:100vh;height:100dvh;font-weight:900;font-size:clamp(18px,2.4vw,28px)}
+/* Covered by the page of the level as soon as that is ready. */
+:is(#second,#last)>p{display:grid;place-items:center;height:100vh;height:100dvh;font-weight:900;font-size:clamp(18px,2.4vw,28px)}
 /* No sound control until there is a game to hear. */
 .waiting .speaker{display:none}
+
+/* The card in front of the second and the third level (card.js). Looks like the folder on the home page. */
+#card{--tag:#a34222;--ink:#fff7da;margin:auto;width:max-content;max-width:min(760px,93vw);max-height:96dvh;padding:clamp(20px,3.4vw,38px) clamp(18px,4.4vw,56px) clamp(20px,3vw,34px);border:none;border-radius:23px;background:#fff9e9;color:#173f3e;text-align:center;box-shadow:0 6px #ba9c73,0 23px 52px #162b2488}
+#card[data-level="3"]{--tag:#243f50;--ink:#ffe39d}
+#card[open]{animation:card .38s cubic-bezier(.3,1.5,.5,1) both}
+#card::backdrop{background:#132e2cbf}
+@keyframes card{from{opacity:0;transform:translateY(26px) scale(.93) rotate(-1.5deg)}}
+#cardTag{font-size:15px;font-weight:900;letter-spacing:.06em}
+#cardTag b{display:inline-block;margin-right:.7em;padding:.22em .7em;border-radius:8px;background:var(--tag);color:var(--ink)}
+#cardArt{display:flex;justify-content:center;gap:10px;margin:clamp(14px,2.2vw,22px) 0 clamp(12px,1.8vw,18px)}
+#cardArt>svg{width:118px;height:auto;overflow:visible;stroke-width:0}
+#cardArt .letter{animation:slip 2.4s ease-in-out infinite}
+@keyframes slip{0%,30%,100%{transform:none}52%,64%{transform:translateY(12px)}78%{transform:translateY(-5px)}}
+#cardArt i{display:grid;place-items:center;flex:0 1 62px;aspect-ratio:1;border-radius:14px;background:#fff;border:2px solid #e8dcc0}
+#cardArt i svg{width:66%;height:auto;overflow:visible;stroke:var(--c);stroke-width:.22}
+#cardArt circle{stroke-width:.09}
+#cardArt i circle{fill:var(--c);stroke:#fff}
+/* A line only ends where a piece ends. */
+#cardText{margin:0;color:inherit;font-size:clamp(18px,2.5vw,28px);font-weight:900;line-height:1.65;letter-spacing:.03em;text-wrap:balance}
+#cardText span{display:inline-block;white-space:nowrap}
+#cardText em{font-style:normal;color:#c43a1a}
+#cardOk{margin:clamp(16px,2.4vw,24px) auto 0;min-width:min(280px,100%);min-height:58px;gap:12px;font-size:20px;letter-spacing:.06em;border-radius:17px;background:#df5024;color:#fff;box-shadow:0 5px #a5361f}
+#cardOk:hover{background:#e55c31}#cardOk:active{transform:translateY(4px);box-shadow:0 1px #a5361f}
+#cardOk:focus-visible{outline:3px solid #e79930;outline-offset:3px}
+@media(max-width:560px) and (orientation:portrait){
+ #cardArt:has(i){display:grid;grid-template-columns:repeat(4,minmax(0,58px))}
+ #cardText{font-size:clamp(17px,5.6vw,24px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #card{max-width:94vw;padding:14px 26px 17px}
+ #cardTag{font-size:13px}
+ #cardArt{margin:9px 0 7px;gap:7px}#cardArt>svg{width:76px}#cardArt i{flex-basis:44px;border-radius:11px}
+ #cardText{font-size:clamp(17px,2.7vw,22px);line-height:1.5}
+ #cardOk{margin-top:11px;min-height:46px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){#card[open],#cardArt .letter{animation:none}}
 
 </style>
 <body class="waiting" data-sound="off">
@@ -632,9 +626,9 @@ body[data-sound=off] .speaker{color:#a43d19}
 <div class="row bottom"><button id="toggle">暫停</button><input id="seek" type="range" min="0" step=".01" value="0" aria-label="劇情時間軸"><span id="counter"></span><button id="speed">1×</button></div>
 </div>
 <button id="tryShift" hidden>直接玩新手主管篇 ›</button>
-<div id="shiftHUD" hidden><div id="timer"></div><div id="speech"></div><div id="signal" role="status"></div>
-<button id="replayEnd" hidden>↻ 重播結局</button></div>
-<div id="veil" hidden><div><h2>暫停一下</h2><p>繼續後，記得重新按住伸手。</p><button id="resume">繼續上班</button><button id="resetShift" hidden>回到開始前</button></div></div></main>
+<div id="shiftHUD" hidden><div id="timer"></div>
+<button id="replayEnd">↻ 重播結局</button></div>
+<div id="veil" hidden><div><h2>暫停一下</h2><p>繼續後，記得重新按住伸手。</p><button id="resume">繼續上班</button></div></div></main>
 <footer><section>
 <div id="employeeCard" class="lesson byHolding">
  <h2><span>第 1 關</span><b class="forHolding">把辭呈偷塞進主管口袋</b><b class="forCasting">六點前，把三樣東西拋進口袋</b></h2>
@@ -655,30 +649,17 @@ body[data-sound=off] .speaker{color:#a43d19}
 </footer>
 <div id="badge" aria-hidden="true" hidden><span></span></div>
 <div id="manager" hidden>
- <div id="brief" class="desk lesson">
-  <h2><span>第 2 關</span>守住口袋 25 秒</h2>
-  <button id="startShift" class="hot">開始巡視 <kbd>空白鍵</kbd></button>
- </div>
- <div id="playShift" class="desk" hidden>
-  <div id="meters">
-   <div class="barline">塞信進度<div class="meter"><div id="mailFill"></div></div><b id="mailValue"></b></div>
-   <div class="barline">團隊決心<div class="meter"><div id="willFill"></div></div><b id="willValue"></b></div>
-   <div id="pace"></div>
-  </div>
-  <div id="controls">
-   <button id="look" class="hot"><kbd>空白鍵</kbd><span>回頭攔人</span></button>
-   <button id="meet" title="漏攔後可用，每局一次"><b><kbd>1</kbd>拉去開會</b><span></span></button>
-  </div>
- </div>
- <div id="shiftResult" class="desk" hidden>
+ <div id="shiftResult" class="desk">
   <div aria-live="polite"><b id="outcome"></b><h2 id="punch"></h2><p id="why"></p><p id="score"></p></div>
   <div id="again"><button id="retry" class="hot">再玩一次</button><button id="choose">回到開始前</button></div>
  </div>
 </div>
-<!-- The third level puts its own page in here (last-level.js). -->
+<dialog id="card" aria-labelledby="cardText"><div id="cardTag"></div><div id="cardArt" aria-hidden="true"></div><p id="cardText"></p><button id="cardOk" type="button">知道了 <kbd>空白鍵</kbd></button></dialog>
+<!-- The second and the third level put their own pages in here (level-page.js). -->
+<div id="second" hidden><p>同事正在找地方躲…</p></div>
 <div id="last" hidden><p>人資正在找位子坐…</p></div>
 <script>window.sounds={"tracks":{"home":{"length":53.333333333333336,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38,42,46,50],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,623901,683146,742391,792494]},"employee":{"length":33.10344671201814,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,492977]},"shift":{"length":26.666666666666668,"loop":true,"cuts":[0,2,6,10,14,18,22],"ends":[31451,90696,149941,209186,268431,327676,396430]},"handover":{"length":40,"loop":true,"cuts":[0,2,6,10,14,18,22,26,30,34,38],"ends":[31451,90696,149941,209186,268431,327676,386921,446166,505411,564656,596107]},"intro":{"length":18,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,268431]},"won":{"length":14.2,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,212112]},"trainee":{"length":13.39997732426304,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,200775]},"senior":{"length":16.6,"loop":false,"cuts":[0,2,6,10,14],"ends":[31451,90696,149941,209186,249049]},"caught":{"length":9.4,"loop":false,"cuts":[0,2,6],"ends":[31451,90696,141530]},"fail":{"length":4.999977324263039,"loop":false,"cuts":[0,2],"ends":[31451,76799]},"success":{"length":5.4,"loop":false,"cuts":[0,2],"ends":[31451,82285]},"perfect":{"length":11.8,"loop":false,"cuts":[0,2,6,10],"ends":[31451,90696,149941,178466]},"alarm":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"buzz":{"length":0.8,"loop":false,"cuts":[0],"ends":[8359]},"foley":{"length":15,"loop":false,"cuts":[0,2,6,10],"ends":[17972,51826,85680,127684]}},"files":{"alarm":"audio/alarm.mp3?v=ff21b48c","buzz":"audio/buzz.mp3?v=d3d0d95f","caught":"audio/caught.mp3?v=b0da7a54","employee":"audio/employee.mp3?v=c60d237f","fail":"audio/fail.mp3?v=d9340e10","foley":"audio/foley.mp3?v=49d71d7b","handover":"audio/handover.mp3?v=f7a6e1ee","home":"audio/home.mp3?v=01ee3d43","intro":"audio/intro.mp3?v=12f192d7","perfect":"audio/perfect.mp3?v=bf173341","senior":"audio/senior.mp3?v=6bb1b3af","shift":"audio/shift.mp3?v=8fb78601","success":"audio/success.mp3?v=c24d940d","trainee":"audio/trainee.mp3?v=dcb793b8","won":"audio/won.mp3?v=564e7394"}}</script>
 <script>(()=>{var r=o=>document.querySelector(o);function k(o){let d=r("#lobby"),n=r("#career"),e=r("#whisper"),f={gossip:["\u6211\u8CED\u4ED6\u4ECA\u5929\u8D70\u5F97\u6389\u3002","\u5653\uFF01\u4E3B\u7BA1\u5728\u770B\u9019\u908A\u3002","\u4ED6\u6210\u529F\u7684\u8A71\uFF0C\u4E0B\u4E00\u500B\u63DB\u6211\u3002"],wallClock:["\u9019\u4E00\u5206\u9418\uFF0C\u5DF2\u7D93\u904E\u4E86\u4E09\u5E74\u3002","\u96E2\u4E0B\u73ED\u9084\u6709 60 \u79D2\u2026\u2026\u53C8\u662F 60 \u79D2\u3002"],copier:["\u52A0\u73ED\u55AE\u5DF2\u5217\u5370 99 \u4EFD\u3002","\u5361\u7D19\u8ACB\u627E\u7E3D\u52D9\u3002\u7E3D\u52D9\u5DF2\u96E2\u8077\u3002"],letter:["\u96E2\u8077\u539F\u56E0\u5BEB\u300C\u60F3\u6E96\u6642\u4E0B\u73ED\u300D\u53EF\u4EE5\u55CE\uFF1F","\u62DC\u8A17\uFF0C\u9019\u6B21\u4E00\u5B9A\u8981\u585E\u9032\u53BB\u2026\u2026"],boss:["\u600E\u9EBC\u53C8\u6709\u4EBA\u60F3\u8DDF\u6211\u804A\u4E94\u5206\u9418\uFF1F","\u5947\u602A\uFF0C\u6211\u7684\u53E3\u888B\u600E\u9EBC\u6108\u4F86\u6108\u91CD\uFF1F"]},a,s;function l(){clearTimeout(a),clearTimeout(s),e.hidden=!0}function u(t){l();let c=f[t.id];e.textContent=c[0],c.push(c.shift()),e.hidden=!1;let i=r("#officeArt").getBoundingClientRect(),h=t.getBoundingClientRect(),y=h.x+h.width/2-i.x,b=Math.max(8,Math.min(y-e.offsetWidth/2,i.width-e.offsetWidth-8)),w=t.id!=="wallClock";e.style.left=b+"px",e.style.top=(w?h.y-i.y-e.offsetHeight-6:h.bottom-i.y+6)+"px",e.style.setProperty("--tip",y-b+"px"),e.classList.toggle("below",!w),a=setTimeout(l,3e3)}for(let t of d.querySelectorAll(".secret"))t.onclick=()=>u(t);function m(t,c){l(),n.open&&n.close(),d.hidden=!0,document.body.classList.remove("atHome"),o(t,c)}return r("#clockIn").onclick=()=>m("intro",!0),r("#historyBtn").onclick=()=>{l(),n.showModal()},r("#closeCareer").onclick=()=>n.close(),n.onclick=t=>{let c=t.target.closest("button");if(c?.dataset.lesson&&m(c.dataset.lesson,!1),c?.dataset.film&&m(c.dataset.film,!0),t.target===n){let i=n.getBoundingClientRect();(t.clientX<i.left||t.clientX>i.right||t.clientY<i.top||t.clientY>i.bottom)&&n.close()}},window.addEventListener("resize",l),{get open(){return!d.hidden},show(){document.body.classList.add("atHome"),document.body.dataset.state="home",document.body.dataset.alert=!1,d.hidden=!1,matchMedia("(prefers-reduced-motion: reduce)").matches||(s=setTimeout(()=>u(r("#gossip")),6500))},key(t){if(!n.open){if(t.code==="Escape"){l();return}!t.target.closest("button")&&["Space","Enter"].includes(t.code)&&(t.preventDefault(),r("#clockIn").click())}}}}var p=document.querySelector("#loading"),x,g,v=k((...o)=>{g=o,x?.(...o)}),C=["#senior","#story","#shift","#handover"].includes(location.hash);C||v.show();window.front={home:v,open(o){x=o,document.body.classList.remove("waiting"),p.remove(),g&&o(...g)},async load(o,d,n){C||await new Promise(a=>{let s=new Image;s.onload=s.onerror=a,s.src=n});let e=o;try{let a=await fetch(o);if(!a.ok)throw Error(a.status);let s=[],l=a.body.getReader();for(let u=0;;){let{done:m,value:t}=await l.read();if(m)break;s.push(t),u+=t.length,p.textContent="\u6E96\u5099\u4E0A\u73ED\u4E2D\u2026 "+Math.min(99,Math.floor(u/d*100))+"%"}e=URL.createObjectURL(new Blob(s,{type:"text/javascript"}))}catch{}let f=document.createElement("script");f.onerror=()=>{p.textContent="\u7DB2\u8DEF\u65B7\u4E86\uFF0C\u9EDE\u9019\u88E1\u518D\u8A66\u4E00\u6B21",p.onclick=()=>location.reload()},f.src=e,document.body.append(f)}};})();
 </script>
-<script>front.load("game.js?v=3430537b",973295,"home.webp?v=b94611c4")</script>
+<script>front.load("game.js?v=12b80d93",1019749,"home.webp?v=b94611c4")</script>
 </html>
